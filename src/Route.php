@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Uma rota da API. Rota nova = uma classe + uma linha em App::routes(). */
 interface Route

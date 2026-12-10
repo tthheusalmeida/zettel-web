@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\Store\DocumentStore;
-use Homelab\Store\Instant;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\Store\DocumentStore;
+use Zettel\Store\Instant;
 
 /** Prova da escolha feita no banner de cookies (LGPD, art. 8º, §2º). Anônima: o IP e a hora ficam no registro de acesso. */
 final class ConsentRoute implements Route

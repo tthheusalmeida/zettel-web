@@ -16,7 +16,7 @@ O Zettel Web tem duas versões. O nome da marca é o mesmo nas duas.
 
 Só a landing em português (`/`) decide, na primeira visita, em `assets/js/lang-redirect.js`:
 
-1. Se a pessoa já escolheu (link **English** / **Português**, guardado em `localStorage` como `homelab.lang`), vale a escolha.
+1. Se a pessoa já escolheu (link **English** / **Português**, guardado em `localStorage` como `zettel.lang`, lendo também a antiga `homelab.lang`), vale a escolha.
 2. Senão, o **fuso horário** do navegador: fusos do Brasil ficam em português; qualquer outro vai para `/en/`. Sem fuso disponível, vale o idioma `pt-BR`.
 
 Não consulta IP nem serviço externo (nada sai do aparelho, e não precisa de aviso no banner de cookies). Robôs de busca não são redirecionados. Links profundos (`/termos/`, `/entrar/?app=1...`) nunca redirecionam: o app desktop continua abrindo `/entrar/` e a pessoa pode trocar de idioma no rodapé (a busca `?next=...` e o `#âncora` vão junto).

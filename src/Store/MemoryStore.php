@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Store;
+namespace Zettel\Store;
 
 final class MemoryStore implements DocumentStore
 {

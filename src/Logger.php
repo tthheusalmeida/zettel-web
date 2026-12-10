@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Log em arquivo fora da pasta pública. Nunca recebe token, chave ou corpo de requisição. */
 final class Logger

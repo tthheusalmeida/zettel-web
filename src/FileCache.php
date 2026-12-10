@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Cache simples em arquivo (fora da pasta pública) com validade em segundos. */
 final class FileCache

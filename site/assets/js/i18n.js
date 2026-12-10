@@ -141,7 +141,7 @@
     Array.prototype.forEach.call(links, function (a) {
       a.setAttribute("href", a.getAttribute("href") + location.search + location.hash);
       a.addEventListener("click", function () {
-        try { localStorage.setItem("homelab.lang", a.getAttribute("data-lang")); } catch (e) { /* sem armazenamento */ }
+        try { localStorage.setItem("zettel.lang", a.getAttribute("data-lang")); } catch (e) { /* sem armazenamento */ }
       });
     });
   }

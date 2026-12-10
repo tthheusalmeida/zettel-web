@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
-use Homelab\Store\DocumentStore;
+use Zettel\Store\DocumentStore;
 
 /** Registro do usuário: users/{uid}. O uid é o id da conta no Firebase, vindo do token já verificado. */
 final class UserRepository

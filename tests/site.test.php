@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Conformidade do site estático (cookies, terceiros, identificação da empresa, avisos do checkout).
-use Homelab\Compliance;
+use Zettel\Compliance;
 
 $siteDir = dirname(__DIR__) . '/site';
 

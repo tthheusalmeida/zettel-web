@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Idiomas: português na raiz (padrão) e inglês em /en/. As duas versões têm de andar juntas.
-use Homelab\Compliance;
+use Zettel\Compliance;
 
 $siteDir = dirname(__DIR__) . '/site';
 $read = static fn (string $rel): string => (string) file_get_contents($siteDir . '/' . $rel);
@@ -143,7 +143,7 @@ test('when the account scripts redirect, should resolve the page through the lan
 test('when reading the redirect script, should send only non-Brazil visitors from / to /en/ and respect a saved choice', function () use ($read) {
     $js = $read('assets/js/lang-redirect.js');
     ok(str_contains($js, 'America\\/(Sao_Paulo'), 'região pelo fuso horário do Brasil');
-    ok(str_contains($js, 'homelab.lang'), 'lembra a escolha manual');
+    ok(str_contains($js, 'zettel.lang'), 'lembra a escolha manual');
     ok(str_contains($js, 'path !== "/"'), 'só age na landing');
     ok(!preg_match('/fetch\(|XMLHttpRequest|https?:\/\//', preg_replace('#/\*.*?\*/#s', '', $js)), 'sem consulta de IP nem serviço externo');
     ok(str_contains($js, 'bot|crawl'), 'robôs de busca não são redirecionados');

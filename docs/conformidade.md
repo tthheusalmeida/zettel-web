@@ -31,7 +31,7 @@ Além disso: páginas `/termos/`, `/privacidade/`, `/arrependimento/`, `/contato
 ## Como cada parte funciona
 
 ### Cookies (`consent.js`)
-- Escolha em `localStorage` (`homelab.consent`, com versão). Sem escolha: banner e nenhum rastreador.
+- Escolha em `localStorage` (`zettel.consent` (lê também a antiga `homelab.consent`), com versão). Sem escolha: banner e nenhum rastreador.
 - "Rejeitar tudo" e "Aceitar tudo" têm as mesmas classes (o teste confere), lado a lado. "Personalizar" abre o painel com as categorias desligadas por padrão. Rolar, clicar fora ou navegar não grava nada (o teste confere que não há listener de scroll/teclado).
 - Rodapé: "Preferências de cookies" reabre o painel. Revogar uma categoria que já carregou apaga os cookies listados no registro e recarrega a página.
 - Prova do consentimento: `POST /api/consent` grava `consents/{id}` (`at`, `version`, `analytics`, `marketing`), sem dado pessoal; o IP e a hora ficam no `accessLogs` da mesma chamada.

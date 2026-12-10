@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\Compliance;
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\Signup;
-use Homelab\UserRepository;
+use Zettel\Compliance;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\Signup;
+use Zettel\UserRepository;
 
 /** Aceite explícito dos Termos e da Política de Privacidade vigentes. Aceitar uma versão antiga não vale. */
 final class TermsRoute implements Route

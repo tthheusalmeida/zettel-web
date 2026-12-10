@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
-const require = createRequire("process.env.HOMELAB_DESKTOP_DIR ? process.env.HOMELAB_DESKTOP_DIR + "/package.json" : "D:/homelab/desktop/package.json"");
+const require = createRequire("process.env.ZETTEL_DESKTOP_DIR ? process.env.ZETTEL_DESKTOP_DIR + "/package.json" : "D:/homelab/desktop/package.json"");
 export const { chromium } = require("playwright");
 export const D = path.dirname(new URL(import.meta.url).pathname.replace(/^\//, ""));
 

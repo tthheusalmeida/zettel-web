@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /**
  * De onde a pessoa se cadastrou, lido dos cabeçalhos que as páginas mandam (X-Site-Lang e X-Site-Region).

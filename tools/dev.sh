@@ -6,5 +6,5 @@ cd "$(dirname "$0")/.."
 rm -rf private-dev && mkdir -p private-dev && ln -s ../src private-dev/src
 docker run --rm -v "$PWD":/app -w /app php:8.6-cli php tools/build-config.php private-dev/config.php .env.local
 echo "Site em http://localhost:8080  (Ctrl+C para parar)"
-docker run --rm -p 8080:8080 -v "$PWD":/app -w /app -e HOMELAB_PRIVATE=/app/private-dev \
+docker run --rm -p 8080:8080 -v "$PWD":/app -w /app -e ZETTEL_PRIVATE=/app/private-dev \
   php:8.6-cli php -S 0.0.0.0:8080 -t site tools/dev-router.php

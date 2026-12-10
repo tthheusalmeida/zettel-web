@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Autoload simples: Homelab\Foo\Bar -> src/Foo/Bar.php
+// Autoload simples: Zettel\Foo\Bar -> src/Foo/Bar.php
 spl_autoload_register(static function (string $class): void {
-    $prefix = 'Homelab\\';
+    $prefix = 'Zettel\\';
     if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
         return;
     }

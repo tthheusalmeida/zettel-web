@@ -24,7 +24,7 @@ $ch = curl_init('https://api.stripe.com/v1/prices');
 curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8]);
 curl_exec($ch);
 check('saída HTTPS até o Stripe', in_array(curl_getinfo($ch, CURLINFO_RESPONSE_CODE), [200, 401], true));
-$private = getenv('HOMELAB_PRIVATE') ?: dirname(__DIR__, 2) . '/private';
+$private = getenv('ZETTEL_PRIVATE') ?: dirname(__DIR__, 2) . '/private';
 check("pasta privada gravável fora de public_html ($private)", is_dir($private) && is_writable($private), 'crie a pasta e ajuste a permissão');
 check('config.php com permissão 600', is_file("$private/config.php") && (fileperms("$private/config.php") & 0777) === 0600);
 echo $ok ? "\nTudo certo.\n" : "\nHá itens a resolver antes do deploy.\n";

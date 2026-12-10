@@ -7,13 +7,14 @@
  */
 (function () {
   "use strict";
-  var KEY = "homelab.lang";
+  var KEY = "zettel.lang";
+  var OLD_KEY = "homelab.lang"; // chave de antes do Zettel: só lida
   var path = location.pathname;
   if (path !== "/" && path !== "/index.html") return;
   if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent || "")) return;
 
   var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) { /* sem armazenamento */ }
+  try { saved = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY); } catch (e) { /* sem armazenamento */ }
 
   var BRAZIL = /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina|Santarem|Manaus|Porto_Velho|Boa_Vista|Campo_Grande|Cuiaba|Rio_Branco|Eirunepe|Noronha)$/;
   function inBrazil() {

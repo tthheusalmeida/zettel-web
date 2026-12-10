@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-use Homelab\AuthException;
-use Homelab\FileCache;
-use Homelab\FirebaseAuth;
-use Homelab\Jwt;
+use Zettel\AuthException;
+use Zettel\FileCache;
+use Zettel\FirebaseAuth;
+use Zettel\Jwt;
 
 $keys = ['k1' => rsaPair()['public']];
 $iss = 'https://securetoken.google.com/' . PROJECT;

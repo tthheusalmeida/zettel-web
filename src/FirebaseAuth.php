@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Valida o ID token do Firebase (RS256) com as chaves públicas do Google. Sem Admin SDK. */
 final class FirebaseAuth

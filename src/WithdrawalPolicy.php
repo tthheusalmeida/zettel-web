@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Direito de arrependimento (CDC, art. 49): 7 dias a partir da contratação, sem justificar, com reembolso integral. */
 final class WithdrawalPolicy

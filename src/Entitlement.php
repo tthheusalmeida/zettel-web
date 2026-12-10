@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Decide o plano de um usuário a partir do documento dele e da hora do servidor. */
 final class Entitlement

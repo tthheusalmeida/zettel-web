@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-use Homelab\Compliance;
-use Homelab\Signer;
-use Homelab\Store\FirestoreStore;
-use Homelab\Store\Instant;
-use Homelab\StoreAccessLog;
+use Zettel\Compliance;
+use Zettel\Signer;
+use Zettel\Store\FirestoreStore;
+use Zettel\Store\Instant;
+use Zettel\StoreAccessLog;
 
 $call = static fn (array $app, $request, int $now = NOW) => $app['router']->dispatch($request, $now);
 $me = static fn (array $app, string $email = 'ana@example.com') => $app['router']->dispatch(authed('GET', '/me', $email), NOW);
@@ -216,13 +216,13 @@ test('when the log write fails, should still answer the request', function () {
     $dir = tmpDir();
     $app = makeApp($dir);
     $http = new FakeHttp();
-    $failing = new class implements Homelab\Store\DocumentStore {
+    $failing = new class implements Zettel\Store\DocumentStore {
         public function get(string $path): ?array { return null; }
         public function create(string $path, array $data): bool { throw new RuntimeException('down'); }
         public function merge(string $path, array $data, ?string $version = null): bool { return true; }
     };
     $log = new StoreAccessLog($failing);
-    $router = new Homelab\Router([], [], new Homelab\FirebaseAuth(PROJECT, $http, new Homelab\FileCache($dir . '/c2')), new Homelab\Logger($dir . '/log2'), $log);
+    $router = new Zettel\Router([], [], new Zettel\FirebaseAuth(PROJECT, $http, new Zettel\FileCache($dir . '/c2')), new Zettel\Logger($dir . '/log2'), $log);
     eq(404, $router->dispatch(req('GET', '/nada'), NOW)->status);
     ok(str_contains((string) file_get_contents($dir . '/log2'), 'access log'));
 });

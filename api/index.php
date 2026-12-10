@@ -2,14 +2,14 @@
 declare(strict_types=1);
 
 // Único arquivo PHP acessível pela web. Todo o resto (código, configuração, cache, logs) fica FORA de public_html.
-// Produção: <raiz do domínio>/private/{src,config.php}. Local: HOMELAB_PRIVATE aponta para a pasta de desenvolvimento.
-$private = getenv('HOMELAB_PRIVATE') ?: dirname(__DIR__, 2) . '/private';
+// Produção: <raiz do domínio>/private/{src,config.php}. Local: ZETTEL_PRIVATE aponta para a pasta de desenvolvimento.
+$private = getenv('ZETTEL_PRIVATE') ?: dirname(__DIR__, 2) . '/private';
 
 try {
     require $private . '/src/bootstrap.php';
-    $config = Homelab\Config::load($private . '/config.php');
-    $router = Homelab\App::fromConfig($config, $private);
-    $router->dispatch(Homelab\Request::fromGlobals(), time())->send();
+    $config = Zettel\Config::load($private . '/config.php');
+    $router = Zettel\App::fromConfig($config, $private);
+    $router->dispatch(Zettel\Request::fromGlobals(), time())->send();
 } catch (Throwable) {
     http_response_code(500);
     header('Content-Type: application/json');

@@ -10,7 +10,8 @@
   "use strict";
 
   var t = window.i18n.t;
-  var KEY = "homelab.consent";
+  var KEY = "zettel.consent";
+  var OLD_KEY = "homelab.consent"; // chave de antes do Zettel: só lida
   var VERSION = 1; // subir quando a lista de categorias ou os textos mudarem: todos escolhem de novo
   var CATEGORIES = [
     { id: "analytics", title: t("Análise de uso"), text: t("Mostra como o site é usado, sem identificar você, para melhorarmos a página.") },
@@ -23,7 +24,7 @@
 
   function read() {
     var raw = null;
-    try { raw = localStorage.getItem(KEY); } catch (e) { /* sem armazenamento */ }
+    try { raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY); } catch (e) { /* sem armazenamento */ }
     try {
       var v = raw ? JSON.parse(raw) : memory;
       if (v && v.version === VERSION && typeof v.analytics === "boolean" && typeof v.marketing === "boolean") return v;
@@ -48,7 +49,7 @@
     } catch (e) { /* ignora */ }
   }
 
-  function trackers() { return Array.isArray(window.HOMELAB_TRACKERS) ? window.HOMELAB_TRACKERS : []; }
+  function trackers() { return Array.isArray(window.ZETTEL_TRACKERS) ? window.ZETTEL_TRACKERS : []; }
 
   function loadAllowed(choice) {
     trackers().forEach(function (t) {
@@ -109,7 +110,7 @@
     close();
     revokeLoaded(choice);
     loadAllowed(choice);
-    document.dispatchEvent(new CustomEvent("homelab:consent", { detail: choice }));
+    document.dispatchEvent(new CustomEvent("zettel:consent", { detail: choice }));
   }
 
   function button(label, act, cls) {
@@ -179,6 +180,6 @@
     });
   }
 
-  window.homelabConsent = { get: read, open: function () { open(true); } };
+  window.zettelConsent = { get: read, open: function () { open(true); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

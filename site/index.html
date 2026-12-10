@@ -23,7 +23,7 @@
     /* aplica o tema antes de pintar, sem "piscar" */
     (function () {
       var t = null;
-      try { t = localStorage.getItem("homelab.landing.theme"); } catch (e) {}
+      try { t = localStorage.getItem("zettel.landing.theme") || localStorage.getItem("homelab.landing.theme"); } catch (e) {}
       if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", t);
     })();

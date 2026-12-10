@@ -9,4 +9,4 @@
  * category: "analytics" | "marketing". cookies: nomes ou expressões dos cookies a apagar na revogação.
  * Hoje a lista está vazia: o site não carrega nenhuma ferramenta de terceiros.
  */
-window.HOMELAB_TRACKERS = [];
+window.ZETTEL_TRACKERS = [];

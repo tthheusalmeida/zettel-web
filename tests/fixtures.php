@@ -1,21 +1,21 @@
 <?php
 declare(strict_types=1);
 
-use Homelab\App;
-use Homelab\Compliance;
-use Homelab\Config;
-use Homelab\FileCache;
-use Homelab\Jwt;
-use Homelab\Logger;
-use Homelab\RateLimiter;
-use Homelab\Request;
-use Homelab\Router;
-use Homelab\Signer;
-use Homelab\Store\MemoryStore;
-use Homelab\UserRepository;
+use Zettel\App;
+use Zettel\Compliance;
+use Zettel\Config;
+use Zettel\FileCache;
+use Zettel\Jwt;
+use Zettel\Logger;
+use Zettel\RateLimiter;
+use Zettel\Request;
+use Zettel\Router;
+use Zettel\Signer;
+use Zettel\Store\MemoryStore;
+use Zettel\UserRepository;
 
 const NOW = 1767225600; // 2026-01-01 00:00 UTC
-const PROJECT = 'homelab-test';
+const PROJECT = 'zettel-test';
 const WEBHOOK_SECRET = 'whsec_test';
 const PRICE_NEW = 'price_new';
 const PRICE_OLD = 'price_old';
@@ -34,7 +34,7 @@ function rsaPair(): array
 
 function tmpDir(): string
 {
-    $dir = sys_get_temp_dir() . '/homelab-test-' . bin2hex(random_bytes(6));
+    $dir = sys_get_temp_dir() . '/zettel-test-' . bin2hex(random_bytes(6));
     mkdir($dir, 0700, true);
     return $dir;
 }
@@ -63,8 +63,8 @@ function makeApp(?string $dir = null, array $extraConfig = []): array
     $http->reply('securetoken@system.gserviceaccount.com', 200, ['k1' => rsaPair()['public']]);
     $keys = Signer::generate();
     $config = new Config(array_replace_recursive([
-        'siteUrl' => 'https://homelab.test',
-        'allowedOrigins' => ['https://homelab.test'],
+        'siteUrl' => 'https://zettel.test',
+        'allowedOrigins' => ['https://zettel.test'],
         'firebase' => ['projectId' => PROJECT],
         'stripe' => ['secretKey' => 'rk_test', 'webhookSecret' => WEBHOOK_SECRET, 'proPriceActive' => PRICE_NEW, 'proPricesAccepted' => [PRICE_OLD]],
         'signing' => ['secretKey' => $keys['secretKey']],

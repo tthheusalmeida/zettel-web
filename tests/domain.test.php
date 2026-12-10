@@ -1,19 +1,19 @@
 <?php
 declare(strict_types=1);
 
-use Homelab\AuthException;
-use Homelab\Config;
-use Homelab\Entitlement;
-use Homelab\Plans;
-use Homelab\RateLimiter;
-use Homelab\Signer;
-use Homelab\Store\FirestoreStore;
-use Homelab\Store\MemoryStore;
-use Homelab\Stripe;
-use Homelab\SubscriptionRepository;
-use Homelab\UsageQuota;
-use Homelab\UserRepository;
-use Homelab\WebhookVerifier;
+use Zettel\AuthException;
+use Zettel\Config;
+use Zettel\Entitlement;
+use Zettel\Plans;
+use Zettel\RateLimiter;
+use Zettel\Signer;
+use Zettel\Store\FirestoreStore;
+use Zettel\Store\MemoryStore;
+use Zettel\Stripe;
+use Zettel\SubscriptionRepository;
+use Zettel\UsageQuota;
+use Zettel\UserRepository;
+use Zettel\WebhookVerifier;
 
 $plans = new Plans(new Config(['stripe' => ['proPriceActive' => PRICE_NEW, 'proPricesAccepted' => [PRICE_OLD]]]));
 $ent = new Entitlement($plans);
@@ -103,7 +103,7 @@ test('when a token is signed, should verify with the public key', function () {
 test('when the signed payload is edited, should fail verification', function () {
     $k = Signer::generate();
     [, $s] = explode('.', (new Signer($k['secretKey']))->sign(['plan' => 'trial', 'exp' => NOW + 100]));
-    $fake = Homelab\Jwt::b64e('{"plan":"pro","exp":' . (NOW + 100) . '}') . '.' . $s;
+    $fake = Zettel\Jwt::b64e('{"plan":"pro","exp":' . (NOW + 100) . '}') . '.' . $s;
     eq(null, Signer::verify($fake, $k['publicKey'], NOW));
 });
 test('when the signed token was made with another key, should fail verification', function () {
@@ -192,7 +192,7 @@ test('when the document already exists, should report create as false', function
     $http->reply('firestore.googleapis.com', 409, '{"error":{"status":"ALREADY_EXISTS"}}');
     $res = openssl_pkey_new(['private_key_bits' => 2048]);
     openssl_pkey_export($res, $pem);
-    $token = new Homelab\Store\ServiceAccountToken('sa@x.iam.gserviceaccount.com', $pem, $http, new Homelab\FileCache(tmpDir()));
+    $token = new Zettel\Store\ServiceAccountToken('sa@x.iam.gserviceaccount.com', $pem, $http, new Zettel\FileCache(tmpDir()));
     $store = new FirestoreStore('p', $token, $http, fn () => NOW);
     eq(false, $store->create('users/u_1', ['a' => 1]));
 });
@@ -202,7 +202,7 @@ test('when merging with a stale version, should report false and not throw', fun
     $http->reply('firestore.googleapis.com', 400, '{"error":{"status":"FAILED_PRECONDITION"}}');
     $res = openssl_pkey_new(['private_key_bits' => 2048]);
     openssl_pkey_export($res, $pem);
-    $token = new Homelab\Store\ServiceAccountToken('sa@x.iam.gserviceaccount.com', $pem, $http, new Homelab\FileCache(tmpDir()));
+    $token = new Zettel\Store\ServiceAccountToken('sa@x.iam.gserviceaccount.com', $pem, $http, new Zettel\FileCache(tmpDir()));
     $store = new FirestoreStore('p', $token, $http, fn () => NOW);
     eq(false, $store->merge('users/u_1', ['a' => 1], '2026-01-01T00:00:00Z'));
 });
@@ -212,6 +212,6 @@ test('when Firestore answers with a server error, should throw', function () {
     $http->reply('firestore.googleapis.com', 500, 'boom');
     $res = openssl_pkey_new(['private_key_bits' => 2048]);
     openssl_pkey_export($res, $pem);
-    $token = new Homelab\Store\ServiceAccountToken('sa@x.iam.gserviceaccount.com', $pem, $http, new Homelab\FileCache(tmpDir()));
+    $token = new Zettel\Store\ServiceAccountToken('sa@x.iam.gserviceaccount.com', $pem, $http, new Zettel\FileCache(tmpDir()));
     throws(RuntimeException::class, fn () => (new FirestoreStore('p', $token, $http, fn () => NOW))->get('users/u_1'));
 });

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Só aceita eventos do Stripe com assinatura válida e recente. */
 final class WebhookVerifier

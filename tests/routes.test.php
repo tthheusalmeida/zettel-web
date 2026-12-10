@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-use Homelab\Compliance;
-use Homelab\Signer;
-use Homelab\UserRepository;
+use Zettel\Compliance;
+use Zettel\Signer;
+use Zettel\UserRepository;
 
 $call = static fn (array $app, $request, int $now = NOW) => $app['router']->dispatch($request, $now);
 $me = static fn (array $app, string $email = 'ana@example.com') => $app['router']->dispatch(authed('GET', '/me', $email), NOW);
@@ -28,7 +28,7 @@ test('when a browser calls from another origin, should answer 403', function () 
     eq(403, $r->status);
 });
 test('when the site origin calls, should be allowed', function () use ($call) {
-    $r = $call(makeApp(), req('GET', '/me', ['Authorization' => 'Bearer ' . firebaseToken(), 'Origin' => 'https://homelab.test']));
+    $r = $call(makeApp(), req('GET', '/me', ['Authorization' => 'Bearer ' . firebaseToken(), 'Origin' => 'https://zettel.test']));
     eq(200, $r->status);
 });
 test('when too many requests come from one IP, should answer 429', function () use ($call) {

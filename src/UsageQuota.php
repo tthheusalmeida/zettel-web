@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
-use Homelab\Store\DocumentStore;
+use Zettel\Store\DocumentStore;
 
 /** Cota diária por recurso: usage/{chave}_{dia}. O dia vira à meia-noite de São Paulo. */
 final class UsageQuota
