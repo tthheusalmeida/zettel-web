@@ -285,3 +285,31 @@ body.auth-page { min-height: 100dvh; }
 /* Entrar, estado inicial: só uma linha de apoio acima do botão, centralizada (o título fica escondido) */
 .auth-pane .acc-card[data-idle] #subtitle { display: block; text-align: center; font-size: 15px; max-width: 340px; margin: 0 auto; }
 .auth-pane .acc-card[data-idle] .acc-actions { margin-top: 12px; }
+
+/* Entrar no celular: faixa do logo no topo, conteúdo agrupado e centralizado, rodapé em colunas simples */
+@media (max-width: 880px) {
+  .auth-stage { height: clamp(120px, 20vh, 170px); }
+  .auth-pane { justify-content: center; gap: 18px; padding: 28px 24px 24px; text-align: center; }
+  .auth-top { justify-content: center; flex-wrap: wrap; row-gap: 8px; }
+  .auth-top .powered { font-size: 11px; }
+  .auth-pane .acc-card { margin: 0; align-items: center; }
+  .auth-pane .acc-card[data-idle] #subtitle { max-width: 320px; }
+  .auth-pane .acc-actions { width: 100%; }
+  .auth-pane .acc-actions .btn { width: auto; min-width: 220px; padding: 0 36px; }
+  .auth-pane .acc-note { margin-top: 4px; text-align: center; max-width: 320px; align-self: center; }
+  .auth-page .footer { padding: 12px 0 16px; }
+  .auth-page .footer .container { padding: 0 20px; }
+  .auth-page .foot-bottom, .auth-page .foot-bottom .foot-legal { justify-content: center; text-align: center; }
+  .auth-page .foot-bottom { flex-direction: column; gap: 8px; font-size: 11.5px; }
+  .auth-page .foot-bottom .foot-legal { gap: 4px 14px; font-size: 11.5px; }
+}
+@media (max-width: 880px) {
+  .auth-pane .acc-slot { min-height: 0; }
+  .auth-pane .acc-slot > [hidden], .auth-pane .acc .acc-alert[hidden] { display: none !important; }
+}
+/* celular: o painel do logo cresce para ocupar a altura que sobra; o conteúdo fica compacto embaixo dele */
+@media (max-width: 880px) {
+  body.has-footer:not(.has-header) > .acc.auth { grid-template-rows: minmax(140px, 1fr) auto; }
+  .auth-stage { height: auto; min-height: 140px; }
+  .auth-pane { justify-content: flex-start; }
+}
