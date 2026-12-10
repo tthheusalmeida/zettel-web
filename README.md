@@ -1,6 +1,6 @@
-# CognIA Web
+# Zettel Web
 
-Site público do CognIA: landing, login, área de assinaturas e a API que valida o plano do app.
+Site público do Zettel: landing, login, área de assinaturas e a API que valida o plano do app.
 
 ## Organização
 

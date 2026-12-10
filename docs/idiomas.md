@@ -1,6 +1,6 @@
 # Idiomas
 
-O CognIA Web tem duas versões. O nome da marca é o mesmo nas duas.
+O Zettel Web tem duas versões. O nome da marca é o mesmo nas duas.
 
 | | Português (padrão) | Inglês |
 |---|---|---|
