@@ -598,8 +598,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .foot-bottom .foot-legal { grid-area: legal; justify-content: flex-start; gap: 8px 22px; font-size: 13px; }
 .foot-bottom .foot-legal a, .foot-bottom .foot-legal .linklike { color: var(--text); opacity: 0.82; }
 .foot-bottom .foot-legal a:hover, .foot-bottom .foot-legal .linklike:hover { opacity: 1; }
-.foot-bottom .powered { grid-area: powered; align-self: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; }
-.foot-bottom .powered:hover { border-color: var(--line-strong); }
+.foot-bottom .powered { grid-area: powered; align-self: center; font-size: 12px; }
 @media (max-width: 760px) {
   .foot-bottom { grid-template-columns: 1fr; grid-template-areas: "legal" "copy" "powered"; justify-items: center; text-align: center; row-gap: 14px; }
   .foot-bottom .foot-legal { justify-content: center; }
@@ -614,3 +613,8 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* O logotipo do rodapé usa a cor de texto, não a cinza do rodapé (vale em todas as páginas) */
 .footer .wordmark { color: var(--text); }
+
+/* powered by Falgrin: no hover, texto e marca ficam no dourado da Falgrin (sem borda) */
+.powered:hover { color: #f2b51c; --accent: #f2b51c; }
+.powered:hover b { color: inherit; }
+.powered b, .powered .falgrin-mark { transition: color 0.2s; }

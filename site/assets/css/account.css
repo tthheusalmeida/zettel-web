@@ -250,3 +250,7 @@ body.has-footer:not(.has-header) > .acc.auth {
 .auth-page .footer { padding: 14px 0 18px; border-top: 0; background: none; backdrop-filter: none; }
 .auth-page .foot-grid { display: none; }
 .auth-page .foot-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Entrar: botão centralizado e mais baixo */
+.auth-pane .acc-actions { justify-content: center; }
+.auth-pane .acc-actions .btn { height: 32px; }
