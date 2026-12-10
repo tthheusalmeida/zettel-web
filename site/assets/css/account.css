@@ -215,32 +215,38 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
 .withdraw { flex-basis: 100%; display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .withdraw[hidden] { display: none !important; }
 
-/* ───────── Entrar: login à esquerda, só o logo 3D à direita (sem brilhos nem desfoque) ───────── */
+/* ───────── Entrar: cartão dividido (login à esquerda, painel com o logo 3D à direita) ───────── */
 body.auth-page::before, body.auth-page::after, .auth-page .acc-card::before { display: none; }
-body.has-footer:not(.has-header) > .acc.auth { margin: 0; padding: 0; width: 100%; max-width: none; gap: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: left; }
-.auth-pane { display: flex; flex-direction: column; gap: 22px; padding: 28px clamp(24px, 6vw, 96px) 40px; min-height: min(720px, calc(100dvh - 120px)); }
+body.has-footer:not(.has-header) > .acc.auth {
+  width: min(1100px, 100% - 32px); margin: clamp(16px, 4vh, 44px) auto clamp(12px, 2vh, 24px); padding: 0; gap: 0; max-width: none;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: left;
+  min-height: min(640px, calc(100dvh - 150px));
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 26px; overflow: hidden;
+  box-shadow: 0 30px 70px -40px rgba(15, 23, 42, 0.35), 0 2px 0 var(--line);
+}
+.auth-pane { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 44px) clamp(24px, 5vw, 64px); }
 .auth-pane .acc-brand { align-self: flex-start; }
-.auth-pane .acc-card { margin: auto 0; max-width: 400px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; gap: 14px; }
+.auth-pane .acc-card { margin: auto 0; max-width: 380px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; gap: 12px; }
 .auth-pane .acc-card:hover { box-shadow: none; }
 .auth-pane .acc-eyebrow { display: none; }
-.auth-pane .acc-card h1 { font-size: clamp(26px, 2.6vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
-.auth-pane .acc-card #subtitle { font-size: 15px; }
-.auth-pane .acc-actions { justify-content: flex-start; margin-top: 10px; }
-.auth-pane .acc-note { font-size: 12px; }
-.auth-pane .acc-slot { max-width: 400px; min-height: 76px; }
-.auth-stage { position: relative; overflow: hidden; background: var(--bg-alt); border-left: 1px solid var(--line); }
+.auth-pane .acc-card h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+.auth-pane .acc-card #subtitle { font-size: 15px; min-height: 0; }
+.auth-pane .acc-actions { justify-content: flex-start; margin-top: 14px; }
+.auth-pane .acc-slot { max-width: 380px; min-height: 0; }
+.auth-pane .acc-note { margin-top: auto; max-width: 380px; font-size: 12px; line-height: 1.5; }
+/* painel da direita: fundo vivo, só o logo 3D no centro */
+.auth-stage { position: relative; overflow: hidden; border: 0; background: radial-gradient(90% 70% at 30% 20%, #14a0c0 0%, transparent 60%), linear-gradient(150deg, #0e7490 0%, #0a4457 55%, #06242f 100%); }
 .auth-stage #bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Em janelas estreitas (ou com zoom alto) o logo 3D continua visível: vira uma faixa acima do login */
 @media (max-width: 880px) {
-  body.has-footer:not(.has-header) > .acc.auth { grid-template-columns: 1fr; }
-  .auth-stage { order: -1; height: clamp(160px, 28vh, 240px); border-left: 0; border-bottom: 1px solid var(--line); }
-  .auth-pane { min-height: 0; padding: 24px 20px 40px; }
+  body.has-footer:not(.has-header) > .acc.auth { grid-template-columns: 1fr; min-height: 0; border-radius: 20px; }
+  .auth-stage { order: -1; height: clamp(150px, 26vh, 220px); }
+  .auth-pane { padding: 24px 22px 28px; }
   .auth-pane .acc-card { margin: 4px 0; }
+  .auth-pane .acc-note { margin-top: 8px; }
 }
 
-/* Entrar: rodapé compacto (só links legais, copyright e assinatura), menor que a área de login */
-.auth-page .footer { padding: 18px 0; }
+/* Entrar: rodapé compacto (só links legais, copyright e assinatura) */
+.auth-page .footer { padding: 14px 0 18px; border-top: 0; background: none; backdrop-filter: none; }
 .auth-page .foot-grid { display: none; }
 .auth-page .foot-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
-.auth-page .auth-pane { min-height: max(520px, calc(100dvh - 96px)); }
-@media (max-width: 880px) { .auth-page .auth-pane { min-height: 0; } }
