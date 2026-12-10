@@ -35,7 +35,7 @@ function askTerms(version) {
     const check = document.getElementById("terms-check");
     const accept = document.getElementById("terms-accept");
     setText("title", t("Antes de continuar"));
-    setText("subtitle", t("Para usar o CognIA, leia e aceite os Termos de Uso e a Política de Privacidade."));
+    setText("subtitle", t("Para usar o Zettel, leia e aceite os Termos de Uso e a Política de Privacidade."));
     show("login", false);
     show("terms-step", true);
     check.addEventListener("change", () => { accept.disabled = !check.checked; });
@@ -77,7 +77,7 @@ async function afterLogin(user) {
   if (appFlowValid) return backToApp(user);
   if (next) return location.replace(next);
   document.querySelector(".acc-card").classList.add("done");
-  setText("eyebrow", t("root@cognia:~$ sessão iniciada"));
+  setText("eyebrow", t("root@zettel:~$ sessão iniciada"));
   setText("title", t("Você está logado"));
   setText("subtitle", user.email || "");
   show("login", false);

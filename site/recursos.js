@@ -83,7 +83,7 @@
       el.classList.toggle("active", k === current);
       el.setAttribute("aria-pressed", k === current ? "true" : "false");
     });
-    if (title) title.textContent = li.getAttribute("data-title") || "CognIA";
+    if (title) title.textContent = li.getAttribute("data-title") || "Zettel";
     clearTimer();
     paint(0);
     var myToken = ++token;

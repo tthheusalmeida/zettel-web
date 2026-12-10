@@ -577,3 +577,16 @@ body:has(dialog[open]) { overflow: hidden; }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; }
 .foot-legal a:hover, .foot-legal .linklike:hover { color: var(--accent); }
 
+
+/* Logotipo "zettel." (SVG em curvas, assets/wordmark.svg): as letras seguem a cor do texto e o hexágono a cor de destaque */
+.wordmark { height: 22px; width: auto; aspect-ratio: 312.48 / 75; display: block; flex: none; }
+.acc-brand .wordmark { height: 24px; }
+
+/* Símbolo de três hexágonos sem moldura (assets/wordmark.svg#m): dois neutros seguem o texto, um segue o destaque */
+.logo-mark { color: var(--text); flex: none; display: block; }
+
+/* Assinatura "powered by Falgrin" (rodapé): marca em assets/falgrin-mark.svg, parte clara segue o texto */
+.powered { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; transition: color 0.2s; }
+.powered b { font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); }
+.powered:hover { color: var(--text); }
+.falgrin-mark { height: 15px; width: auto; aspect-ratio: 1185 / 911; color: var(--text); flex: none; }

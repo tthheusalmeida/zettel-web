@@ -134,7 +134,7 @@ body::before { top: -30vmax; left: -20vmax; animation: accDrift 18s ease-in-out 
 body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-out infinite alternate-reverse; }
 @keyframes accDrift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); opacity: 0.3; } }
 
-.acc-brand img { animation: bob 4.5s ease-in-out infinite; }
+.acc-brand .logo-mark { animation: bob 4.5s ease-in-out infinite; }
 .acc > *, .acc-card > * { animation: accUp 0.9s var(--ease) both; }
 .acc > :nth-child(2) { animation-delay: 0.08s; }
 .acc > :nth-child(3) { animation-delay: 0.16s; }
@@ -194,7 +194,7 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
   .acc-card { padding: 28px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .acc-brand img, .acc-card::before, .acc-dot { animation: none !important; }
+  body::before, body::after, .acc-brand .logo-mark, .acc-card::before, .acc-dot { animation: none !important; }
   .snack, .snack.leaving { animation: none; }
   .snack-bar { animation-name: none; }
   .acc > *, .acc-card > *, .acc-alert:not([hidden]), .acc-alert.error:not([hidden]) { animation: none !important; }
