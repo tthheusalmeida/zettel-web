@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Configuração lida de um arquivo FORA da pasta pública (gerado no deploy; nunca versionado). */
 final class Config

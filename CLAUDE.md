@@ -1,6 +1,6 @@
 # CLAUDE.md — homelab-web
 
-Site público do CognIA: landing, login com Google, área de assinaturas e a API PHP que valida o plano do app desktop. O repositório é **público**: nenhuma chave entra aqui. Visão geral em `README.md`; chaves e testes em `docs/chaves-e-testes.md`; segurança em `docs/seguranca.md`; leis (cookies, termos, arrependimento, logs de acesso) em `docs/conformidade.md`.
+Site público do Zettel: landing, login com Google, área de assinaturas e a API PHP que valida o plano do app desktop. O repositório é **público**: nenhuma chave entra aqui. Visão geral em `README.md`; chaves e testes em `docs/chaves-e-testes.md`; segurança em `docs/seguranca.md`; leis (cookies, termos, arrependimento, logs de acesso) em `docs/conformidade.md`.
 
 ## Regras
 - Front em HTML/CSS/JS puros (sem build). API em PHP 8.6 sem Composer. Textos em português; código e commits em inglês (Conventional Commits).

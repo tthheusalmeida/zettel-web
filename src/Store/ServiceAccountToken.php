@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Store;
+namespace Zettel\Store;
 
-use Homelab\FileCache;
-use Homelab\HttpClient;
-use Homelab\Jwt;
+use Zettel\FileCache;
+use Zettel\HttpClient;
+use Zettel\Jwt;
 
 /** Token de acesso OAuth da conta de serviço (escopo só do Firestore), em cache até perto de expirar. */
 final class ServiceAccountToken

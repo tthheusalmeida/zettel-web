@@ -10,8 +10,8 @@
   var lang = String(document.documentElement.lang || "pt").toLowerCase().indexOf("en") === 0 ? "en" : "pt";
 
   var PATHS = {
-    pt: { home: "/", terms: "/termos/", privacy: "/privacidade/", withdrawal: "/arrependimento/", contact: "/contato/", login: "/entrar/", subscription: "/assinaturas/" },
-    en: { home: "/en/", terms: "/en/terms/", privacy: "/en/privacy/", withdrawal: "/en/withdrawal/", contact: "/en/contact/", login: "/en/login/", subscription: "/en/subscription/" },
+    pt: { home: "/", terms: "/termos/", privacy: "/privacidade/", withdrawal: "/arrependimento/", contact: "/contato/", login: "/entrar/", subscription: "/assinaturas/", name: "/nome/" },
+    en: { home: "/en/", terms: "/en/terms/", privacy: "/en/privacy/", withdrawal: "/en/withdrawal/", contact: "/en/contact/", login: "/en/login/", subscription: "/en/subscription/", name: "/en/name/" },
   };
 
   var EN = {
@@ -36,12 +36,12 @@
     "Você já pode fechar esta aba.": "You can close this tab now.",
     "Entrando…": "Signing in…",
     "Antes de continuar": "Before you continue",
-    "Para usar o CognIA, leia e aceite os Termos de Uso e a Política de Privacidade.": "To use CognIA, please read and accept the Terms of Use and the Privacy Policy.",
+    "Para usar o Zettel, leia e aceite os Termos de Uso e a Política de Privacidade.": "To use Zettel, please read and accept the Terms of Use and the Privacy Policy.",
     "Não foi possível registrar o aceite agora. Tente de novo em instantes.": "We could not record your acceptance right now. Please try again in a moment.",
     "Não foi possível confirmar sua conta agora. Tente de novo em instantes.": "We could not confirm your account right now. Please try again in a moment.",
     "Falta verificar sua idade": "We still need to verify your age",
     "Por lei, precisamos verificar que você é maior de idade. Essa etapa estará disponível em breve; volte depois.": "By law, we must verify that you are an adult. This step will be available soon; please come back later.",
-    "root@cognia:~$ sessão iniciada": "root@cognia:~$ session started",
+    "root@zettel:~$ sessão iniciada": "root@zettel:~$ session started",
     "Você está logado": "You are signed in",
     "Link do app inválido. Abra o login de novo pelo aplicativo.": "Invalid app link. Open the sign-in again from the app.",
     "Login ainda não configurado neste ambiente.": "Sign-in is not set up in this environment yet.",
@@ -59,7 +59,7 @@
     "CANCELADA": "CANCELED",
     "ATIVO": "ACTIVE",
     "Você pode reativar a qualquer momento antes de {date}.": "You can reactivate at any time before {date}.",
-    "Obrigado por apoiar o CognIA! Renova em {date}.": "Thank you for supporting CognIA! Renews on {date}.",
+    "Obrigado por apoiar o Zettel! Renova em {date}.": "Thank you for supporting Zettel! Renews on {date}.",
     "Teste grátis": "Free trial",
     "Termina hoje ou amanhã": "Ends today or tomorrow",
     "Faltam {n} dias": "{n} days left",
@@ -141,7 +141,7 @@
     Array.prototype.forEach.call(links, function (a) {
       a.setAttribute("href", a.getAttribute("href") + location.search + location.hash);
       a.addEventListener("click", function () {
-        try { localStorage.setItem("homelab.lang", a.getAttribute("data-lang")); } catch (e) { /* sem armazenamento */ }
+        try { localStorage.setItem("zettel.lang", a.getAttribute("data-lang")); } catch (e) { /* sem armazenamento */ }
       });
     });
   }

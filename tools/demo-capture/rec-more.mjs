@@ -1,4 +1,4 @@
-// uso: node rec-more.mjs <livros|consumo|buscar|transcricao|visual|backup> <dark|light>
+// uso: node rec-more.mjs <livros|leitura|consumo|buscar|transcricao|visual|backup> <dark|light>
 import { connect, installCursor, Pointer, startRec, D } from "./lib.mjs";
 const [name, theme] = process.argv.slice(2);
 const { browser, page, cdp } = await connect();
@@ -25,6 +25,15 @@ if (name === "livros") {
   await pc(side("Livros")); await wait(1500);
   await pc(page.getByRole("link", { name: "Direito Administrativo" })); await wait(2600);
   await pc(page.getByText("Média, mediana e moda").first()); await wait(2200);
+} else if (name === "leitura") {
+  await pc(side("Livros")); await wait(1200);
+  await pc(page.getByRole("link", { name: "Direito Administrativo" })); await wait(1800);
+  await pc(page.getByRole("button", { name: /Modo leitura/ })); await wait(2200);
+  await p.move(700, 450, 700);
+  for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 160); await wait(500); }
+  for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 170); await wait(500); }
+  await wait(900);
+  await pc(page.getByRole("button", { name: /Sair do modo leitura/ })); await wait(900);
 } else if (name === "consumo") {
   await pc(side("Consumo")); await wait(2400);
   await p.move(900, 560, 900); await wait(1200);

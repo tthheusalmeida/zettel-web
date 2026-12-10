@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Despacha a requisição: acha a rota, passa pelos guards, autentica e traduz erros sem vazar detalhes. */
 final class Router

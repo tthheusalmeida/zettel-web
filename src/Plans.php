@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Regras dos planos (no código) e preços (na configuração, trocados por variável de ambiente no deploy). */
 final class Plans

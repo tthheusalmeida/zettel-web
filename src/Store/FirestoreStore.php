@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Store;
+namespace Zettel\Store;
 
-use Homelab\HttpClient;
+use Zettel\HttpClient;
 
 /** Firestore pela API REST (a conta de serviço tem só o papel roles/datastore.user). */
 final class FirestoreStore implements DocumentStore

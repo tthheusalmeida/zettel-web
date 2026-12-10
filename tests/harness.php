@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Mini framework de testes (sem Composer). Nome de cada teste: "when <situação>, should <resultado>".
 require __DIR__ . '/../src/bootstrap.php';
 
-use Homelab\HttpClient;
+use Zettel\HttpClient;
 
 final class TestFailure extends Exception
 {

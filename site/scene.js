@@ -1,4 +1,4 @@
-/* Cena 3D de fundo: o logo do CognIA (três hexágonos) sobre um campo de colmeia animado. */
+/* Cena 3D de fundo: o logo do Zettel (três hexágonos) sobre um campo de colmeia animado. */
 (function () {
   "use strict";
 
@@ -11,6 +11,7 @@
   var canvas = document.getElementById("bg");
   if (!canvas || typeof THREE === "undefined") return;
 
+  var clean = canvas.hasAttribute("data-clean"); // tela de entrar: só o logo 3D, centralizado
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var renderer;
   try {
@@ -148,8 +149,9 @@
     tmy = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
   function resize() {
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    camera.aspect = window.innerWidth / window.innerHeight;
+    var w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight; // a tela de entrar usa só metade da janela
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
   window.addEventListener("resize", resize);
@@ -212,7 +214,7 @@
   var clock = new THREE.Clock();
   function frame() {
     var t = reduced ? 0 : clock.getElapsedTime();
-    var targetY = window.scrollY;
+    var targetY = clean ? 0 : window.scrollY;
     sy += (targetY - sy) * (reduced ? 1 : 0.07);
     mx += (tmx - mx) * 0.05;
     my += (tmy - my) * 0.05;
@@ -231,7 +233,13 @@
     logo.visible = scatter < 0.995;
     /* O logo fica no espaço do hero (.hero-stage) e acompanha a página com um pouco de atraso ao rolar */
     var shot = document.querySelector(".hero-stage"), sb = shot ? shot.getBoundingClientRect() : null;
-    if (sb && sb.width > 0) {
+    if (clean) {
+      /* ocupa uns 30% do espaço, pelo lado que for mais apertado; não depende do zoom nem do tamanho da janela */
+      var visH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360), visW = visH * camera.aspect;
+      logo.scale.setScalar(0.3 * Math.min(visW / 3.84, visH / 3.5));
+      logo.position.set(0, Math.sin(t * 0.9) * 0.15, 0);
+      field.visible = false;
+    } else if (sb && sb.width > 0) {
       var pc = pointOnPlane(sb.left + sb.width / 2, sb.top + sb.height / 2 + sy * 0.3, 0);
       var pe = pointOnPlane(sb.left + sb.width, sb.top + sb.height / 2, 0);
       var halfW = Math.abs(pe.x - pc.x);
@@ -250,7 +258,7 @@
     field.position.set(0, frac * 7 + (wide ? 0 : 10), wide ? 0 : 0);
     field.rotation.x = -0.35 + frac * 1.1 + my * 0.06;
     field.rotation.y = mx * 0.08 + frac * 0.4;
-    for (var i = 0; i < cells.length; i++) {
+    for (var i = 0; i < cells.length && !clean; i++) {
       var c = cells[i];
       var ce = smooth(e, c.d * 0.55, c.d * 0.55 + 0.45);
       c.m.visible = ce > 0.001;

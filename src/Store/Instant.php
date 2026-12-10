@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Store;
+namespace Zettel\Store;
 
 /** Momento no tempo gravado como timestamp do Firestore (necessário para a política de expiração TTL apagar o documento). */
 final class Instant

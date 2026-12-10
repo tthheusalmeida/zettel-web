@@ -13,7 +13,7 @@
   document.getElementById("theme-toggle").addEventListener("click", function () {
     var next = isDark() ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    try { localStorage.setItem("homelab.landing.theme", next); } catch (e) {}
+    try { localStorage.setItem("zettel.landing.theme", next); } catch (e) {}
     syncMeta();
     if (HL.setTheme) HL.setTheme(next === "dark");
   });

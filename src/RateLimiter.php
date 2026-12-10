@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Janela fixa por chave (IP + rota), em arquivo. Protege o servidor compartilhado de abuso. */
 final class RateLimiter

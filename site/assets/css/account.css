@@ -134,7 +134,7 @@ body::before { top: -30vmax; left: -20vmax; animation: accDrift 18s ease-in-out 
 body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-out infinite alternate-reverse; }
 @keyframes accDrift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); opacity: 0.3; } }
 
-.acc-brand img { animation: bob 4.5s ease-in-out infinite; }
+.acc-brand .logo-mark { animation: bob 4.5s ease-in-out infinite; }
 .acc > *, .acc-card > * { animation: accUp 0.9s var(--ease) both; }
 .acc > :nth-child(2) { animation-delay: 0.08s; }
 .acc > :nth-child(3) { animation-delay: 0.16s; }
@@ -163,10 +163,9 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
 .acc-actions .btn { transition: transform 0.3s var(--ease), opacity 0.3s var(--ease); }
 .acc-actions .btn:active:not([disabled]) { transform: translateY(0) scale(0.98); }
 .btn.loading { position: relative; pointer-events: none; }
-.btn.loading::after {
-  content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px;
-  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: accSpin 0.7s linear infinite;
-}
+/* o indicador é o ícone dos três hexágonos (ver account.js), não um círculo girando */
+.btn.loading::after { content: none; }
+.btn .btn-comb { width: 30px; height: 30px; margin: -8px -6px -8px 0; flex: none; color: currentColor; }
 @keyframes accSpin { to { transform: rotate(360deg); } }
 
 /* sucesso: o título ganha um check que "estoura" */
@@ -194,7 +193,7 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
   .acc-card { padding: 28px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .acc-brand img, .acc-card::before, .acc-dot { animation: none !important; }
+  body::before, body::after, .acc-brand .logo-mark, .acc-card::before, .acc-dot { animation: none !important; }
   .snack, .snack.leaving { animation: none; }
   .snack-bar { animation-name: none; }
   .acc > *, .acc-card > *, .acc-alert:not([hidden]), .acc-alert.error:not([hidden]) { animation: none !important; }
@@ -214,3 +213,104 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
 .checkout-terms a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .withdraw { flex-basis: 100%; display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .withdraw[hidden] { display: none !important; }
+
+/* ───────── Entrar: cartão dividido (login à esquerda, painel com o logo 3D à direita) ───────── */
+body.auth-page::before, body.auth-page::after, .auth-page .acc-card::before { display: none; }
+body.has-footer:not(.has-header) > .acc.auth {
+  width: 100%; max-width: none; margin: 0; padding: 0; gap: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: left;
+  flex: 1 1 auto; min-height: 0; /* ocupa o que sobra da tela: sem rolagem quando cabe */
+  background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+}
+.auth-pane { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 44px) clamp(24px, 7vw, 110px); }
+.auth-pane .acc-brand { align-self: flex-start; }
+.auth-pane .acc-card { margin: auto 0; max-width: 380px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; gap: 12px; }
+.auth-pane .acc-card:hover { box-shadow: none; }
+.auth-pane .acc-eyebrow { display: none; }
+.auth-pane .acc-card h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+.auth-pane .acc-card #subtitle { font-size: 15px; min-height: 0; }
+.auth-pane .acc-actions { justify-content: flex-start; margin-top: 14px; }
+.auth-pane .acc-slot { max-width: 380px; min-height: 0; }
+.auth-pane .acc-note { margin-top: auto; max-width: 380px; font-size: 12px; line-height: 1.5; }
+/* painel da direita: fundo vivo, só o logo 3D no centro */
+.auth-stage { position: relative; overflow: hidden; border: 0; background: radial-gradient(90% 70% at 30% 20%, #14a0c0 0%, transparent 60%), linear-gradient(150deg, #0e7490 0%, #0a4457 55%, #06242f 100%); }
+.auth-stage #bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Em janelas estreitas (ou com zoom alto) o logo 3D continua visível: vira uma faixa acima do login */
+@media (max-width: 880px) {
+  body.has-footer:not(.has-header) > .acc.auth { grid-template-columns: 1fr; min-height: 0; }
+  .auth-stage { order: -1; height: clamp(150px, 26vh, 220px); }
+  .auth-pane { padding: 24px 22px 28px; }
+  .auth-pane .acc-card { margin: 4px 0; }
+  .auth-pane .acc-note { margin-top: 8px; }
+}
+
+/* Entrar: rodapé compacto (só links legais, copyright e assinatura) */
+.auth-page .footer { padding: 14px 0 18px; border-top: 0; background: none; backdrop-filter: none; }
+.auth-page .foot-grid { display: none; }
+.auth-page .foot-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Entrar: botão centralizado e mais baixo */
+.auth-pane .acc-actions { justify-content: center; }
+.auth-pane .acc-actions .btn { height: 32px; }
+
+/* Entrar: a página é exatamente a altura da janela (sem barra de rolagem); só rola se o conteúdo não couber */
+body.auth-page { min-height: 100dvh; }
+.auth-page .footer { flex: none; }
+
+/* Entrar: rodapé de uma linha só (copyright | links legais | assinatura), alinhado às margens do formulário */
+.auth-page .footer { padding: 10px 0; }
+.auth-page .footer .container { width: 100%; max-width: none; padding: 0 clamp(24px, 4vw, 48px); }
+.auth-page .foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; font-size: 12px; }
+.auth-page .foot-bottom > span { order: 1; }
+.auth-page .foot-bottom .foot-legal { order: 2; flex: 1 1 auto; justify-content: center; gap: 4px 18px; font-size: 12px; }
+.auth-page .foot-bottom .powered { order: 3; }
+@media (max-width: 880px) { .auth-page .foot-bottom { justify-content: center; text-align: center; } .auth-page .foot-bottom .foot-legal { flex-basis: 100%; order: 1; } .auth-page .foot-bottom > span { order: 2; } .auth-page .foot-bottom .powered { order: 3; } }
+
+/* Entrar: "powered by Falgrin" ao lado da marca, discreto, com um traço separando */
+.auth-top { display: flex; align-items: center; gap: 14px; }
+.auth-top .powered { padding-left: 14px; border-left: 1px solid var(--line-strong); font-size: 11.5px; }
+.auth-top .powered .falgrin-mark { height: 12px; }
+.auth-page .foot-bottom .foot-legal { justify-content: flex-end; }
+
+/* Entrar: no estado inicial só o botão (título e texto surgem quando o JS tem algo a dizer) */
+.auth-pane .acc-card[data-idle] #title, .auth-pane .acc-card[data-idle] #subtitle { display: none; }
+.auth-pane .acc-card[data-idle] .acc-actions { margin-top: 0; }
+
+.auth-pane .acc-card { max-width: none; }
+/* alertas ficam logo acima da nota, fora do fluxo: o botão fica no centro vertical do painel */
+.auth-pane { position: relative; }
+.auth-pane .acc-slot { position: absolute; left: clamp(24px, 7vw, 110px); right: clamp(24px, 7vw, 110px); bottom: 96px; max-width: none; }
+@media (max-width: 880px) { .auth-pane .acc-slot { position: static; } }
+.auth-pane .acc-note { margin-top: 0; }
+/* Entrar, estado inicial: só uma linha de apoio acima do botão, centralizada (o título fica escondido) */
+.auth-pane .acc-card[data-idle] #subtitle { display: block; text-align: center; font-size: 15px; max-width: 340px; margin: 0 auto; }
+.auth-pane .acc-card[data-idle] .acc-actions { margin-top: 12px; }
+
+/* Entrar no celular: faixa do logo no topo, conteúdo agrupado e centralizado, rodapé em colunas simples */
+@media (max-width: 880px) {
+  .auth-stage { height: clamp(120px, 20vh, 170px); }
+  .auth-pane { justify-content: center; gap: 18px; padding: 28px 24px 24px; text-align: center; }
+  .auth-top { justify-content: center; flex-wrap: wrap; row-gap: 8px; }
+  .auth-top .powered { font-size: 11px; }
+  .auth-pane .acc-card { margin: 0; align-items: center; }
+  .auth-pane .acc-card[data-idle] #subtitle { max-width: 320px; }
+  .auth-pane .acc-actions { width: 100%; }
+  .auth-pane .acc-actions .btn { width: auto; min-width: 220px; padding: 0 36px; }
+  .auth-pane .acc-note { margin-top: 4px; text-align: center; max-width: 320px; align-self: center; }
+  .auth-page .footer { padding: 12px 0 16px; }
+  .auth-page .footer .container { padding: 0 20px; }
+  .auth-page .foot-bottom, .auth-page .foot-bottom .foot-legal { justify-content: center; text-align: center; }
+  .auth-page .foot-bottom { flex-direction: column; gap: 8px; font-size: 11.5px; }
+  .auth-page .foot-bottom .foot-legal { gap: 4px 14px; font-size: 11.5px; }
+}
+@media (max-width: 880px) {
+  .auth-pane .acc-slot { min-height: 0; }
+  .auth-pane .acc-slot > [hidden], .auth-pane .acc .acc-alert[hidden] { display: none !important; }
+}
+/* celular: o painel do logo cresce para ocupar a altura que sobra; o conteúdo fica compacto embaixo dele */
+@media (max-width: 880px) {
+  body.has-footer:not(.has-header) > .acc.auth { grid-template-rows: minmax(140px, 1fr) auto; }
+  .auth-stage { height: auto; min-height: 140px; }
+  .auth-pane { justify-content: flex-start; }
+}
+@media (max-width: 880px) { .auth-top .powered { padding-left: 0; border-left: 0; } }

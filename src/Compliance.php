@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Pré-requisitos legais para usar o serviço: aceite dos termos vigentes e (quando ligada) idade verificada. */
 final class Compliance

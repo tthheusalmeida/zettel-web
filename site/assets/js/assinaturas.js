@@ -60,10 +60,10 @@ function render(me) {
   if (me.plan === "pro") {
     const cancel = me.cancelsAtPeriodEnd;
     paint({
-      state: cancel ? "cancel" : "pro", name: "CognIA Pro",
+      state: cancel ? "cancel" : "pro", name: "Zettel Pro",
       detail: cancel ? t("Cancelada: seus recursos valem até {date}", { date: fmtDate(me.proValidUntil) }) : t("Assinatura ativa. Renova em {date}", { date: fmtDate(me.proValidUntil) }),
       pill: cancel ? t("CANCELADA") : t("ATIVO"), proBadge: cancel ? t("CANCELADA") : t("ATIVO"),
-      proNote: cancel ? t("Você pode reativar a qualquer momento antes de {date}.", { date: fmtDate(me.proValidUntil) }) : t("Obrigado por apoiar o CognIA! Renova em {date}.", { date: fmtDate(me.proValidUntil) }),
+      proNote: cancel ? t("Você pode reativar a qualquer momento antes de {date}.", { date: fmtDate(me.proValidUntil) }) : t("Obrigado por apoiar o Zettel! Renova em {date}.", { date: fmtDate(me.proValidUntil) }),
       cta: "manage", current: "pro",
     });
   } else if (me.plan === "trial") {

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /**
  * Assina a resposta de /api/me com Ed25519: o app confere com a chave PÚBLICA embutida,

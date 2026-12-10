@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\Compliance;
-use Homelab\Entitlement;
-use Homelab\Plans;
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\SiteLocale;
-use Homelab\Signup;
-use Homelab\Stripe;
-use Homelab\UserRepository;
+use Zettel\Compliance;
+use Zettel\Entitlement;
+use Zettel\Plans;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\SiteLocale;
+use Zettel\Signup;
+use Zettel\Stripe;
+use Zettel\UserRepository;
 
 /** Cria a sessão de pagamento. Preço e usuário vêm do servidor, nunca do corpo da requisição. */
 final class CheckoutRoute implements Route

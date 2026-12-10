@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\SiteLocale;
-use Homelab\Stripe;
-use Homelab\UserRepository;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\SiteLocale;
+use Zettel\Stripe;
+use Zettel\UserRepository;
 
 /** Portal do Stripe para trocar cartão, ver faturas e cancelar. O cliente é achado pelo servidor. */
 final class PortalRoute implements Route

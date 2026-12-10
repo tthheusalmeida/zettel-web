@@ -1,20 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
-use Homelab\Routes\CheckoutRoute;
-use Homelab\Routes\ConsentRoute;
-use Homelab\Routes\MeRoute;
-use Homelab\Routes\PlansRoute;
-use Homelab\Routes\PortalRoute;
-use Homelab\Routes\RefundRoute;
-use Homelab\Routes\TermsRoute;
-use Homelab\Routes\UsageRoute;
-use Homelab\Routes\WebhookRoute;
-use Homelab\Store\DocumentStore;
-use Homelab\Store\FirestoreStore;
-use Homelab\Store\ServiceAccountToken;
+use Zettel\Routes\CheckoutRoute;
+use Zettel\Routes\ConsentRoute;
+use Zettel\Routes\MeRoute;
+use Zettel\Routes\PlansRoute;
+use Zettel\Routes\PortalRoute;
+use Zettel\Routes\RefundRoute;
+use Zettel\Routes\TermsRoute;
+use Zettel\Routes\UsageRoute;
+use Zettel\Routes\WebhookRoute;
+use Zettel\Store\DocumentStore;
+use Zettel\Store\FirestoreStore;
+use Zettel\Store\ServiceAccountToken;
 
 /** Raiz de composição: monta tudo a partir da configuração. */
 final class App

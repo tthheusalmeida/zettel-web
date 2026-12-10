@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Store;
+namespace Zettel\Store;
 
 /** Banco de documentos (Firestore em produção, memória nos testes). */
 interface DocumentStore

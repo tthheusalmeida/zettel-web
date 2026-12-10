@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
-use Homelab\Store\DocumentStore;
-use Homelab\Store\Instant;
+use Zettel\Store\DocumentStore;
+use Zettel\Store\Instant;
 
 /**
  * Grava o acesso no Firebase (coleção accessLogs). O campo expireAt é um timestamp: a política de TTL do

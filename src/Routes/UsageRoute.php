@@ -1,17 +1,17 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\Compliance;
-use Homelab\Entitlement;
-use Homelab\Plans;
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\Signup;
-use Homelab\UsageQuota;
-use Homelab\UserRepository;
+use Zettel\Compliance;
+use Zettel\Entitlement;
+use Zettel\Plans;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\Signup;
+use Zettel\UsageQuota;
+use Zettel\UserRepository;
 
 /** Consome 1 da cota diária de um recurso. Contada no servidor: gerar com limite exige internet. */
 final class UsageRoute implements Route

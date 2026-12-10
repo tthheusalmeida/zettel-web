@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Idiomas: português na raiz (padrão) e inglês em /en/. As duas versões têm de andar juntas.
-use Homelab\Compliance;
+use Zettel\Compliance;
 
 $siteDir = dirname(__DIR__) . '/site';
 $read = static fn (string $rel): string => (string) file_get_contents($siteDir . '/' . $rel);
@@ -16,6 +16,7 @@ $pairs = [
     'termos/index.html' => 'en/terms/index.html',
     'privacidade/index.html' => 'en/privacy/index.html',
     'arrependimento/index.html' => 'en/withdrawal/index.html',
+    'nome/index.html' => 'en/name/index.html',
 ];
 $ptPath = static fn (string $rel): string => $rel === 'index.html' ? '/' : '/' . dirname($rel) . '/';
 $enPath = static fn (string $rel): string => $rel === 'en/index.html' ? '/en/' : '/' . dirname($rel) . '/';
@@ -52,7 +53,7 @@ test('when reading the English pages, should declare lang="en" and never lang="p
     }
 });
 test('when reading the English pages, should link only to English pages, never back to the Portuguese ones', function () use ($pairs, $read) {
-    $portuguese = '(entrar|assinaturas|contato|termos|privacidade|arrependimento)';
+    $portuguese = '(entrar|assinaturas|contato|termos|privacidade|arrependimento|nome)';
     foreach ($pairs as $en) {
         $html = preg_replace('/<a [^>]*data-lang="pt"[^>]*>/', '', $read($en)); // o link para o outro idioma é de propósito
         ok(!preg_match('#href="/' . $portuguese . '/#', $html), "$en leva a uma página em português");
@@ -80,7 +81,7 @@ test('when reading the English pages, should load the language file before the o
     }
 });
 test('when reading the English pages, should keep the CSP of the Portuguese twin', function () use ($siteDir) {
-    $dirs = ['entrar' => 'login', 'assinaturas' => 'subscription', 'contato' => 'contact', 'termos' => 'terms', 'privacidade' => 'privacy', 'arrependimento' => 'withdrawal'];
+    $dirs = ['entrar' => 'login', 'assinaturas' => 'subscription', 'contato' => 'contact', 'termos' => 'terms', 'privacidade' => 'privacy', 'arrependimento' => 'withdrawal', 'nome' => 'name'];
     foreach ($dirs as $pt => $en) {
         ok(is_file("$siteDir/en/$en/.htaccess"), "falta o .htaccess de /en/$en/");
         eq(file_get_contents("$siteDir/$pt/.htaccess"), file_get_contents("$siteDir/en/$en/.htaccess"), "CSP de /en/$en/ diferente da de /$pt/");
@@ -143,7 +144,7 @@ test('when the account scripts redirect, should resolve the page through the lan
 test('when reading the redirect script, should send only non-Brazil visitors from / to /en/ and respect a saved choice', function () use ($read) {
     $js = $read('assets/js/lang-redirect.js');
     ok(str_contains($js, 'America\\/(Sao_Paulo'), 'região pelo fuso horário do Brasil');
-    ok(str_contains($js, 'homelab.lang'), 'lembra a escolha manual');
+    ok(str_contains($js, 'zettel.lang'), 'lembra a escolha manual');
     ok(str_contains($js, 'path !== "/"'), 'só age na landing');
     ok(!preg_match('/fetch\(|XMLHttpRequest|https?:\/\//', preg_replace('#/\*.*?\*/#s', '', $js)), 'sem consulta de IP nem serviço externo');
     ok(str_contains($js, 'bot|crawl'), 'robôs de busca não são redirecionados');

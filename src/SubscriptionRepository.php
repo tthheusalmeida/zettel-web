@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
-use Homelab\Store\DocumentStore;
+use Zettel\Store\DocumentStore;
 
 /** Estado da assinatura no registro do usuário e o vínculo cliente do Stripe → usuário (stripeCustomers/{cus}). */
 final class SubscriptionRepository

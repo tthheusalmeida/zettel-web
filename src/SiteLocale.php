@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /**
  * Idioma do site de quem chamou a API (corpo {"lang":"en"}): português (padrão, na raiz) ou inglês (em /en/).

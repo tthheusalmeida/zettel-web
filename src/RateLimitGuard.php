@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Limite de requisições por IP e rota. */
 final class RateLimitGuard implements Guard

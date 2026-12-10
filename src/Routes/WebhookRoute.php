@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\AuthException;
-use Homelab\Logger;
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\SubscriptionRepository;
-use Homelab\UserRepository;
-use Homelab\WebhookVerifier;
+use Zettel\AuthException;
+use Zettel\Logger;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\SubscriptionRepository;
+use Zettel\UserRepository;
+use Zettel\WebhookVerifier;
 
 /** O Stripe avisa aqui que a assinatura mudou. Só vale com a assinatura do Stripe conferida. */
 final class WebhookRoute implements Route

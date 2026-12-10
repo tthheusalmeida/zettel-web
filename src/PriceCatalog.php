@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Valor do plano Pro lido do próprio Stripe (a variável do preço é a única fonte da verdade). */
 final class PriceCatalog

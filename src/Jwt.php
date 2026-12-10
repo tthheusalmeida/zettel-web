@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** JWT RS256: verificação dos tokens do Firebase e assinatura da conta de serviço. */
 final class Jwt

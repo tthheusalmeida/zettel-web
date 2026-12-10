@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab\Routes;
+namespace Zettel\Routes;
 
-use Homelab\Request;
-use Homelab\Response;
-use Homelab\Route;
-use Homelab\Stripe;
-use Homelab\SubscriptionRepository;
-use Homelab\UserRepository;
-use Homelab\WithdrawalPolicy;
+use Zettel\Request;
+use Zettel\Response;
+use Zettel\Route;
+use Zettel\Stripe;
+use Zettel\SubscriptionRepository;
+use Zettel\UserRepository;
+use Zettel\WithdrawalPolicy;
 
 /** Desistência em até 7 dias (CDC, art. 49): reembolso integral e cancelamento imediato, sem pedir motivo. */
 final class RefundRoute implements Route

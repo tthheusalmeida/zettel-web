@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Cliente mínimo do Stripe (chave restrita). */
 final class Stripe

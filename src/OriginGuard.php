@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Homelab;
+namespace Zettel;
 
 /** Navegadores mandam Origin: só o nosso site pode chamar rotas autenticadas (o app desktop não manda). */
 final class OriginGuard implements Guard
