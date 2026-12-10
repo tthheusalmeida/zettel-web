@@ -163,10 +163,9 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
 .acc-actions .btn { transition: transform 0.3s var(--ease), opacity 0.3s var(--ease); }
 .acc-actions .btn:active:not([disabled]) { transform: translateY(0) scale(0.98); }
 .btn.loading { position: relative; pointer-events: none; }
-.btn.loading::after {
-  content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px;
-  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: accSpin 0.7s linear infinite;
-}
+/* o indicador é o ícone dos três hexágonos (ver account.js), não um círculo girando */
+.btn.loading::after { content: none; }
+.btn .btn-comb { width: 30px; height: 30px; margin: -8px -6px -8px 0; flex: none; color: currentColor; }
 @keyframes accSpin { to { transform: rotate(360deg); } }
 
 /* sucesso: o título ganha um check que "estoura" */

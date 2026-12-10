@@ -41,3 +41,17 @@ export function setText(id, text) {
   if (id === "title" || id === "subtitle") el.closest(".acc-card")?.removeAttribute("data-idle");
 }
 export function show(id, visible) { const el = document.getElementById(id); if (el) el.hidden = !visible; }
+
+/* Botões em carregamento mostram os três hexágonos da marca acendendo em sequência (o mesmo carregamento do app).
+   Quem só alterna a classe "loading" no botão ganha o ícone sem fazer mais nada. */
+(function () {
+  var COMB = '<svg class="hx-comb btn-comb" viewBox="0 0 48 48" aria-hidden="true"><path class="hex-cell" d="M24.00 8.90L29.72 12.20L29.72 18.80L24.00 22.10L18.28 18.80L18.28 12.20Z"/><path class="hex-cell" d="M31.40 21.80L37.12 25.10L37.12 31.70L31.40 35.00L25.68 31.70L25.68 25.10Z"/><path class="hex-cell" d="M16.60 21.80L22.32 25.10L22.32 31.70L16.60 35.00L10.88 31.70L10.88 25.10Z"/></svg>';
+  function sync(btn) {
+    var has = btn.querySelector(".btn-comb");
+    if (btn.classList.contains("loading") && !has) btn.insertAdjacentHTML("beforeend", COMB);
+    else if (!btn.classList.contains("loading") && has) has.remove();
+  }
+  new MutationObserver(function (list) {
+    list.forEach(function (m) { if (m.target.classList && m.target.classList.contains("btn")) sync(m.target); });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"], subtree: true });
+})();
