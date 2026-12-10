@@ -216,7 +216,6 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
 .withdraw[hidden] { display: none !important; }
 
 /* ───────── Entrar: login à esquerda, cena 3D à direita ───────── */
-.footer .wordmark { color: var(--text); }
 body.has-footer:not(.has-header) > .acc.auth { margin: 0; padding: 0; width: 100%; max-width: none; gap: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: left; }
 .auth-pane { display: flex; flex-direction: column; gap: 22px; padding: 28px clamp(24px, 6vw, 96px) 40px; min-height: min(720px, calc(100dvh - 120px)); }
 .auth-pane .acc-brand { align-self: flex-start; }

@@ -611,3 +611,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .egg .egg-hex { flex: none; width: 9px; height: 10px; background: currentColor; clip-path: var(--hex); }
 .egg b { font-weight: 500; }
 .egg small { display: none; }
+
+/* O logotipo do rodapé usa a cor de texto, não a cinza do rodapé (vale em todas as páginas) */
+.footer .wordmark { color: var(--text); }
