@@ -234,9 +234,9 @@
     /* O logo fica no espaço do hero (.hero-stage) e acompanha a página com um pouco de atraso ao rolar */
     var shot = document.querySelector(".hero-stage"), sb = shot ? shot.getBoundingClientRect() : null;
     if (clean) {
-      /* ocupa uns 36% do espaço, pelo lado que for mais apertado; não depende do zoom nem do tamanho da janela */
+      /* ocupa uns 30% do espaço, pelo lado que for mais apertado; não depende do zoom nem do tamanho da janela */
       var visH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360), visW = visH * camera.aspect;
-      logo.scale.setScalar(0.36 * Math.min(visW / 3.84, visH / 3.5));
+      logo.scale.setScalar(0.3 * Math.min(visW / 3.84, visH / 3.5));
       logo.position.set(0, Math.sin(t * 0.9) * 0.15, 0);
       field.visible = false;
     } else if (sb && sb.width > 0) {

@@ -218,13 +218,12 @@ body::after { bottom: -34vmax; right: -22vmax; animation: accDrift 22s ease-in-o
 /* ───────── Entrar: cartão dividido (login à esquerda, painel com o logo 3D à direita) ───────── */
 body.auth-page::before, body.auth-page::after, .auth-page .acc-card::before { display: none; }
 body.has-footer:not(.has-header) > .acc.auth {
-  width: min(1100px, 100% - 32px); margin: clamp(16px, 4vh, 44px) auto clamp(12px, 2vh, 24px); padding: 0; gap: 0; max-width: none;
+  width: 100%; max-width: none; margin: 0; padding: 0; gap: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: left;
-  min-height: min(640px, calc(100dvh - 150px));
-  background: var(--surface); border: 0; border-radius: 26px; overflow: hidden;
-  box-shadow: 0 30px 70px -40px rgba(15, 23, 42, 0.35);
+  min-height: max(560px, calc(100dvh - 76px));
+  background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
 }
-.auth-pane { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 44px) clamp(24px, 5vw, 64px); }
+.auth-pane { display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 44px) clamp(24px, 7vw, 110px); }
 .auth-pane .acc-brand { align-self: flex-start; }
 .auth-pane .acc-card { margin: auto 0; max-width: 380px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; gap: 12px; }
 .auth-pane .acc-card:hover { box-shadow: none; }
@@ -239,7 +238,7 @@ body.has-footer:not(.has-header) > .acc.auth {
 .auth-stage #bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Em janelas estreitas (ou com zoom alto) o logo 3D continua visível: vira uma faixa acima do login */
 @media (max-width: 880px) {
-  body.has-footer:not(.has-header) > .acc.auth { grid-template-columns: 1fr; min-height: 0; border-radius: 20px; }
+  body.has-footer:not(.has-header) > .acc.auth { grid-template-columns: 1fr; min-height: 0; }
   .auth-stage { order: -1; height: clamp(150px, 26vh, 220px); }
   .auth-pane { padding: 24px 22px 28px; }
   .auth-pane .acc-card { margin: 4px 0; }
