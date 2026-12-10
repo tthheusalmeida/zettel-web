@@ -313,3 +313,4 @@ body.auth-page { min-height: 100dvh; }
   .auth-stage { height: auto; min-height: 140px; }
   .auth-pane { justify-content: flex-start; }
 }
+@media (max-width: 880px) { .auth-top .powered { padding-left: 0; border-left: 0; } }
