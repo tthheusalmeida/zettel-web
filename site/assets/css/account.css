@@ -257,3 +257,12 @@ body.has-footer:not(.has-header) > .acc.auth {
 /* Entrar: a página é exatamente a altura da janela (sem barra de rolagem); só rola se o conteúdo não couber */
 body.auth-page { min-height: 100dvh; }
 .auth-page .footer { flex: none; }
+
+/* Entrar: rodapé de uma linha só (copyright | links legais | assinatura), alinhado às margens do formulário */
+.auth-page .footer { padding: 10px 0; }
+.auth-page .footer .container { width: 100%; max-width: none; padding: 0 clamp(24px, 4vw, 48px); }
+.auth-page .foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; font-size: 12px; }
+.auth-page .foot-bottom > span { order: 1; }
+.auth-page .foot-bottom .foot-legal { order: 2; flex: 1 1 auto; justify-content: center; gap: 4px 18px; font-size: 12px; }
+.auth-page .foot-bottom .powered { order: 3; }
+@media (max-width: 880px) { .auth-page .foot-bottom { justify-content: center; text-align: center; } .auth-page .foot-bottom .foot-legal { flex-basis: 100%; order: 1; } .auth-page .foot-bottom > span { order: 2; } .auth-page .foot-bottom .powered { order: 3; } }
