@@ -33,5 +33,11 @@ export async function api(path, { method = "GET", body } = {}) {
   return data;
 }
 
-export function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+export function setText(id, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  // a tela de entrar começa só com o botão; título e texto aparecem quando há algo a dizer (termos, sessão, idade)
+  if (id === "title" || id === "subtitle") el.closest(".acc-card")?.removeAttribute("data-idle");
+}
 export function show(id, visible) { const el = document.getElementById(id); if (el) el.hidden = !visible; }
