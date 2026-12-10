@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zettel | Why “Zettel”?</title>
+  <meta name="description" content="The story behind the name Zettel: Niklas Luhmann’s card box, why making beats keeping, and the technical decision behind the app."  />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/assets/css/account.css" />
+  <link rel="stylesheet" href="/assets/css/legal.css" />
+  <link rel="stylesheet" href="/assets/css/consent.css" />
+  <link rel="stylesheet" href="/assets/css/transicao.css" />
+</head>
+<body class="has-header has-footer">
+  <div class="hx-loader" aria-hidden="true"><svg class="hx-comb" viewBox="0 0 48 48" aria-hidden="true"><path class="hex-cell" d="M24.00 8.90L29.72 12.20L29.72 18.80L24.00 22.10L18.28 18.80L18.28 12.20Z"/><path class="hex-cell" d="M31.40 21.80L37.12 25.10L37.12 31.70L31.40 35.00L25.68 31.70L25.68 25.10Z"/><path class="hex-cell" d="M16.60 21.80L22.32 25.10L22.32 31.70L16.60 35.00L10.88 31.70L10.88 25.10Z"/></svg></div>
+  <header class="acc-header">
+    <a class="acc-brand" href="/en/"><svg class="logo-mark" width="28" height="28" aria-hidden="true"><use href="/assets/wordmark.svg#m"/></svg><svg class="wordmark" aria-hidden="true"><use href="/assets/wordmark.svg#w"/></svg></a>
+    <a class="acc-link" href="/en/">Back to the site</a>
+  </header>
+  <main class="legal story" id="nome">
+    <header>
+      <p class="legal-meta">trivia</p>
+      <h1>Why <span class="story-name">Zettel</span>?</h1>
+      <p class="story-lead">A card box, a German sociologist, and the idea that studying is making things, not just keeping them.</p>
+    </header>
+    <section>
+      <h2>Luhmann’s card box</h2>
+      <p>Niklas Luhmann (1927–1998) was a German sociologist known for the sheer amount he wrote: dozens of books and hundreds of articles. He credited a lot of that to a piece of furniture full of drawers. For decades he kept everything he read in a <strong>card box</strong> that grew to roughly 90,000 cards. In German a note card is a <strong>Zettel</strong> and a box is a <strong>Kasten</strong>: hence <em>Zettelkasten</em>.</p>
+      <p>The method has few rules. <strong>One idea per card.</strong> Written in your own words, not copied. And every card <strong>points to others</strong> that relate to it. The value was never the pile of paper but the network between the cards: over time the box started suggesting ideas its owner hadn’t planned.</p>
+    </section>
+    <section>
+      <h2>Why just “Zettel”</h2>
+      <p>We considered the full <em>Zettelkasten</em>, but it is long, hard to say, and in the end it describes a piece of furniture. Zettel is not a box: it is what happens to each card. So we kept the card. (In German the plural is the same: <em>die Zettel</em>. It sounds roughly like “TSET-l”.)</p>
+      <p>It also helped that the name is spelled the same in every language and sits nicely before a full stop. The dot in the logo, by the way, is a hexagon: a honeycomb, where every cell is small, has one job and fits its neighbours, follows the same logic as the card.</p>
+    </section>
+    <section>
+      <h2>Making, not just keeping</h2>
+      <p>The most uncomfortable lesson of the method is that copying does not teach. Whoever only highlights and files things away leaves feeling like they studied, with little in their head. Whoever rewrites in their own words, summarizes and connects one idea to another, learns.</p>
+      <p>That is why Zettel is not a place to pile up videos and PDFs. It <strong>makes</strong> the cards from them: it transcribes the lecture, summarizes it, builds the mind map, draws the infographic. Each piece is small, has a single subject, and you can review and edit it. Then you gather pages into books, in whatever order makes sense, and ask your library questions: it answers citing the pages it relied on.</p>
+    </section>
+    <section>
+      <h2>The technical decision behind it</h2>
+      <p>How things are stored was designed from the same idea. A few choices, for the curious:</p>
+      <ul>
+        <li><strong>One card, one file.</strong> Each page is a text file (<code>.md</code>, Markdown) in a folder of yours, <code>Documents/Zettel</code> by default. If Zettel disappeared tomorrow, your cards would still open in any editor. Nothing is locked into a format only the app understands.</li>
+        <li><strong>The network sits on top, not inside.</strong> Books, search and chat with your library are layers over the pages. The index can be rebuilt from the files at any time, so deleting the index never deletes your content.</li>
+        <li><strong>On your computer.</strong> The library and the transcription stay there. AI only comes in when and how you choose, with the provider you prefer.</li>
+        <li><strong>Small pieces.</strong> The summary, mind map and infographic of one subject are separate pieces linked to the source page, instead of one giant document.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Going deeper</h2>
+      <ul>
+        <li>Luhmann described the method himself in <em>Kommunikation mit Zettelkästen</em> (1981), in German.</li>
+        <li>The book <em>How to Take Smart Notes</em> by Sönke Ahrens (2017) explains the method for people who study and write today.</li>
+      </ul>
+      <p><a href="/en/">Back to the site</a></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <span class="brand"><svg class="logo-mark" width="28" height="28" aria-hidden="true"><use href="/assets/wordmark.svg#m"/></svg><svg class="wordmark" aria-hidden="true"><use href="/assets/wordmark.svg#w"/></svg></span>
+          <p>Turn videos, lectures and PDFs into organized knowledge, on your own computer.</p>
+          <div class="social">
+            <a href="https://github.com/tthheusalmeida/homelab" aria-label="Project on GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg></a>
+            <a href="#" data-empresa-href="email" aria-label="Send an e-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          </div>
+          <a class="egg" href="/en/name/"><span class="egg-hex" aria-hidden="true"></span><span><b>Why “Zettel”?</b><small>The story behind the name</small></span></a>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/en/#recursos">Features</a></li>
+            <li><a href="/en/#para-quem">Who it’s for</a></li>
+            <li><a href="/en/#como-usar">How it works</a></li>
+            <li><a href="/en/#ia">AI and privacy</a></li>
+            <li><a href="/en/#planos">Plans</a></li>
+            <li><a href="/en/#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Download</h4>
+          <ul>
+            <li><a href="/en/login/">Sign in with Google</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab/releases/latest">Windows (.exe)</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab/releases/latest">Linux (AppImage)</a></li>
+            <li><a href="https://github.com/tthheusalmeida/homelab">Source code</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <address class="company" aria-label="Seller identification">
+            <strong data-empresa="razaoSocial"></strong>
+            <span>CNPJ (Brazilian company ID): <span data-empresa="cnpj"></span></span>
+            <span data-empresa="endereco"></span>
+            <a data-empresa="email" data-empresa-mailto></a>
+          </address>
+          <ul>
+            <li><a href="/en/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Zettel · All rights reserved · Made for people who study.</span>
+        <a class="powered" href="https://falgrin.com.br/" target="_blank" rel="noopener noreferrer">powered by <svg class="falgrin-mark" aria-hidden="true"><use href="/assets/falgrin-mark.svg#f"/></svg> <b>Falgrin</b></a>
+        <nav class="foot-legal" aria-label="Legal documents">
+          <a href="/en/terms/">Terms of use</a>
+          <a href="/en/privacy/">Privacy and cookies</a>
+          <a href="/en/withdrawal/">Right of withdrawal</a>
+          <a href="/nome/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a>
+          <button class="linklike" type="button" data-consent-open>Cookie preferences</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/empresa.js" defer></script>
+  <script src="/assets/js/transicao.js" defer></script>
+  <script src="/assets/js/trackers-config.js"></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>

@@ -10,8 +10,8 @@
   var lang = String(document.documentElement.lang || "pt").toLowerCase().indexOf("en") === 0 ? "en" : "pt";
 
   var PATHS = {
-    pt: { home: "/", terms: "/termos/", privacy: "/privacidade/", withdrawal: "/arrependimento/", contact: "/contato/", login: "/entrar/", subscription: "/assinaturas/" },
-    en: { home: "/en/", terms: "/en/terms/", privacy: "/en/privacy/", withdrawal: "/en/withdrawal/", contact: "/en/contact/", login: "/en/login/", subscription: "/en/subscription/" },
+    pt: { home: "/", terms: "/termos/", privacy: "/privacidade/", withdrawal: "/arrependimento/", contact: "/contato/", login: "/entrar/", subscription: "/assinaturas/", name: "/nome/" },
+    en: { home: "/en/", terms: "/en/terms/", privacy: "/en/privacy/", withdrawal: "/en/withdrawal/", contact: "/en/contact/", login: "/en/login/", subscription: "/en/subscription/", name: "/en/name/" },
   };
 
   var EN = {
