@@ -237,3 +237,10 @@ body.has-footer:not(.has-header) > .acc.auth { margin: 0; padding: 0; width: 100
   .auth-pane { min-height: 0; padding: 24px 20px 40px; }
   .auth-pane .acc-card { margin: 4px 0; }
 }
+
+/* Entrar: rodapé compacto (só links legais, copyright e assinatura), menor que a área de login */
+.auth-page .footer { padding: 18px 0; }
+.auth-page .foot-grid { display: none; }
+.auth-page .foot-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
+.auth-page .auth-pane { min-height: max(520px, calc(100dvh - 96px)); }
+@media (max-width: 880px) { .auth-page .auth-pane { min-height: 0; } }
