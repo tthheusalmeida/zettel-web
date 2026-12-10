@@ -148,8 +148,9 @@
     tmy = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
   function resize() {
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    camera.aspect = window.innerWidth / window.innerHeight;
+    var w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight; // a tela de entrar usa só metade da janela
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
   window.addEventListener("resize", resize);

@@ -17,7 +17,8 @@
 </head>
 <body class="has-footer">
   <div class="hx-loader" aria-hidden="true"><svg class="hx-comb" viewBox="0 0 48 48" aria-hidden="true"><path class="hex-cell" d="M24.00 8.90L29.72 12.20L29.72 18.80L24.00 22.10L18.28 18.80L18.28 12.20Z"/><path class="hex-cell" d="M31.40 21.80L37.12 25.10L37.12 31.70L31.40 35.00L25.68 31.70L25.68 25.10Z"/><path class="hex-cell" d="M16.60 21.80L22.32 25.10L22.32 31.70L16.60 35.00L10.88 31.70L10.88 25.10Z"/></svg></div>
-  <main class="acc">
+  <main class="acc auth">
+    <div class="auth-pane">
     <a class="acc-brand" href="/en/"><svg class="logo-mark" width="28" height="28" aria-hidden="true"><use href="/assets/wordmark.svg#m"/></svg><svg class="wordmark" aria-hidden="true"><use href="/assets/wordmark.svg#w"/></svg></a>
     <section class="acc-card">
       <p class="acc-eyebrow" id="eyebrow">root@zettel:~$ login<span class="cursor"></span></p>
@@ -46,6 +47,8 @@
         <div><span id="info-text"></span></div>
       </div>
     </div>
+    </div>
+    <aside class="auth-stage" aria-hidden="true"><canvas id="bg"></canvas></aside>
   </main>
   <footer class="footer">
     <div class="container">
@@ -110,5 +113,6 @@
   <script src="/assets/js/trackers-config.js"></script>
   <script src="/assets/js/consent.js" defer></script>
   <script type="module" src="/assets/js/entrar.js"></script>
+  <script src="/boot3d.js"></script>
 </body>
 </html>

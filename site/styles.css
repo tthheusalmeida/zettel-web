@@ -590,3 +590,17 @@ body:has(dialog[open]) { overflow: hidden; }
 .powered b { font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); }
 .powered:hover { color: var(--text); }
 .falgrin-mark { height: 15px; width: auto; aspect-ratio: 1185 / 911; color: var(--text); flex: none; }
+
+/* Rodapé organizado: links legais e copyright à esquerda, assinatura à direita, tudo alinhado pela mesma grade */
+.foot-grid { align-items: start; }
+.foot-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "legal powered" "copy powered"; column-gap: 32px; row-gap: 10px; align-items: center; justify-content: normal; }
+.foot-bottom > span { grid-area: copy; color: var(--muted); }
+.foot-bottom .foot-legal { grid-area: legal; justify-content: flex-start; gap: 8px 22px; font-size: 13px; }
+.foot-bottom .foot-legal a, .foot-bottom .foot-legal .linklike { color: var(--text); opacity: 0.82; }
+.foot-bottom .foot-legal a:hover, .foot-bottom .foot-legal .linklike:hover { opacity: 1; }
+.foot-bottom .powered { grid-area: powered; align-self: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; }
+.foot-bottom .powered:hover { border-color: var(--line-strong); }
+@media (max-width: 760px) {
+  .foot-bottom { grid-template-columns: 1fr; grid-template-areas: "legal" "copy" "powered"; justify-items: center; text-align: center; row-gap: 14px; }
+  .foot-bottom .foot-legal { justify-content: center; }
+}
