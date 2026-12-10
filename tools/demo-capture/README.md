@@ -8,7 +8,7 @@ Roda o app desktop real com **dados de exemplo** e uma **IA falsa** (imita o Oll
 - `rec-paleta.mjs`, `rec-mapa.mjs`: os roteiros. `make-clips.sh <dark|light>` roda os dois e deixa `raw-<nome>-<tema>.mp4`.
 - Depois: `tools/encode-clips.sh raw-paleta-dark.mp4 paleta dark` (WebM + MP4 em `site/assets/app/video/`). Veja `docs/clipes-do-notebook.md` (na branch do player).
 
-Requisitos: o app desktop compilado (`npm run build` em `desktop`), ffmpeg no PATH, Edge/Chromium do Playwright. Defina `ZETTEL_DESKTOP_DIR` se o desktop não estiver em `D:/homelab/desktop`. Rode a partir desta pasta; feche o app depois (ele tem instância única).
+Requisitos: o app desktop compilado (`npm run build` na raiz do desktop), ffmpeg no PATH, Edge/Chromium do Playwright. Defina `ZETTEL_DESKTOP_DIR` se o desktop não estiver em `D:/homelab`. Rode a partir desta pasta; feche o app depois (ele tem instância única).
 
 Ainda não gravado: `nova-tarefa`. O fluxo de vídeo precisa de yt-dlp e Whisper instalados, e a leitura de PDF travou neste ambiente.
 
