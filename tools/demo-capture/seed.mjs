@@ -172,7 +172,7 @@ const settings = {
   version: 1,
   paths: { libraryDir: path.join(root, "library") },
   ai: { default: { providerId: "ollama", modelId: "llama3.1:8b" } },
-  appearance: { theme, accent: "cyan" },
+  appearance: { theme, accent: "cyan", language: "pt" },
   updates: { autoCheck: false },
   support: { starPromptHidden: true },
   local: { ollama: { url: `http://127.0.0.1:${mockPort}` } },
