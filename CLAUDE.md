@@ -1,4 +1,4 @@
-# CLAUDE.md — homelab-web
+# CLAUDE.md — zettel-web
 
 Site público do Zettel: landing, login com Google, área de assinaturas e a API PHP que valida o plano do app desktop. O repositório é **público**: nenhuma chave entra aqui. Visão geral em `README.md`; chaves e testes em `docs/chaves-e-testes.md`; segurança em `docs/seguranca.md`; leis (cookies, termos, arrependimento, logs de acesso) em `docs/conformidade.md`.
 
@@ -28,5 +28,5 @@ Site público do Zettel: landing, login com Google, área de assinaturas e a API
 2. `tools/dev.sh` e seguir o roteiro de `docs/chaves-e-testes.md` (login, trial, 401/400/404, login vindo do app com `nc -l 4567`); corrigir o que aparecer, principalmente popup do Google e a CSP estrita.
 3. Stripe em modo teste: chave restrita, preço mensal do Pro, `stripe listen`; testar checkout, portal, cancelamento e troca de preço.
 4. Domínio: criar o ambiente `production` no GitHub, chave SSH de deploy, webhook do Stripe, domínio autorizado no Firebase, `php tools/check-env.php` por SSH; fixar `actions/checkout` por SHA e habilitar o deploy.
-5. App desktop (repositório `homelab`, seguir o `CLAUDE.md` dele: fases com ok, branch `feat/auth-trial`, MR): login pelo navegador com callback em `127.0.0.1`, refresh token no `SecretStore`, `<Gate>`/permissões, cota via `/api/usage`, verificação da assinatura Ed25519 com a chave pública embutida.
+5. App desktop (repositório `zettel-desktop`, seguir o `CLAUDE.md` dele: fases com ok, branch `feat/auth-trial`, MR): login pelo navegador com callback em `127.0.0.1`, refresh token no `SecretStore`, `<Gate>`/permissões, cota via `/api/usage`, verificação da assinatura Ed25519 com a chave pública embutida.
 6. Pendências antigas do app: o updater `check()` ignora versões novas quando o estado é `ready`; yt-dlp e CUDA no Windows ficam na pasta de instalação; vídeo de apresentação da landing (perguntar duração, tema, legendas e resolução antes); stickers no tema claro sem conferência visual.
